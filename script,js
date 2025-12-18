@@ -1,0 +1,39 @@
+const loginForm = document.getElementById('loginForm');
+const message = document.getElementById('message');
+
+loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const email = loginForm.email.value.trim();
+    const password = loginForm.password.value.trim();
+    const phone = loginForm.phone.value.trim();
+
+    // Basic validation
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    const phonePattern = /^\d{10}$/;
+
+    if (!email || !password || !phone) {
+        message.textContent = "Please fill all fields!";
+        message.style.color = "red";
+        return;
+    }
+
+    if (!email.match(emailPattern)) {
+        message.textContent = "Invalid Gmail!";
+        message.style.color = "red";
+        return;
+    }
+
+    if (!phone.match(phonePattern)) {
+        message.textContent = "Phone must be 10 digits!";
+        message.style.color = "red";
+        return;
+    }
+
+    // Success
+    message.textContent = `Welcome! Login successful.`;
+    message.style.color = "#00e1ff";
+
+    // Clear form
+    loginForm.reset();
+});
